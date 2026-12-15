@@ -34,18 +34,16 @@ export function drawPlay(c, g) {
   bg(c);
   const houseName = g.house >= HOUSES.length ? "THE NOON FINALE" : HOUSES[g.house].toUpperCase();
   text(c, "THE NOON GLASSHOUSE", 16, 26, 34, GREEN);
-  text(c, `HOUSE ${Math.min(g.house + 1, 28)}/28 · ${houseName}`, 16, 58, 19, INK);
+  const mm0 = Math.floor(g.timeLeft / 60), ss0 = String(Math.floor(g.timeLeft % 60)).padStart(2, "0");
+  text(c, `HOUSE ${Math.min(g.house + 1, 28)}/28 · ${houseName} · NOON ${mm0}:${ss0} · coins ${g.coins} · streak ${g.streak}`, 16, 60, 18, INK);
   // Priced decision headline: number + loss, top right, huge.
   pill(c, 470, 8, 538, 44, RED, "STAKE 3× → +480 +REFUND · MISS BURNS 3", 24);
-  text(c, "…and Marigold claims one free. Blind pressing loses coins.", 739, 68, 17, RED, "center");
   // Race bar + giant counters
   const total = g.swaps.length, left = remaining(g);
-  pill(c, 16, 82, 332, 52, GREEN, `YOU ${g.you} — MARIGOLD ${g.rival}`, 25);
-  pill(c, 358, 82, 148, 52, "#f5a623", `${left} LEFT`, 30, INK);
-  const mm = Math.floor(g.timeLeft / 60), ss = String(Math.floor(g.timeLeft % 60)).padStart(2, "0");
-  pill(c, 516, 82, 182, 52, "#118ab2", `NOON ${mm}:${ss}`, 26);
-  pill(c, 708, 82, 300, 52, g.rivalFrozen > 0 ? "#118ab2" : RED,
-    g.rivalFrozen > 0 ? `MARIGOLD FROZEN ${Math.ceil(g.rivalFrozen)}s` : `MARIGOLD CLAIMS IN ${Math.ceil(g.rivalClock)}s`, 20);
+  pill(c, 16, 82, 380, 52, GREEN, `YOU ${g.you} — MARIGOLD ${g.rival}`, 25);
+  pill(c, 406, 82, 170, 52, "#f5a623", `${left} LEFT`, 32, INK);
+  pill(c, 586, 82, 422, 52, g.rivalFrozen > 0 ? "#118ab2" : RED,
+    g.rivalFrozen > 0 ? `MARIGOLD FROZEN ${Math.ceil(g.rivalFrozen)}s` : `MARIGOLD CLAIMS IN ${Math.ceil(g.rivalClock)}s`, 24);
   // Twin panels
   drawPanel(c, PANEL_X[0], PANEL_Y, g, 0);
   drawPanel(c, PANEL_X[1], PANEL_Y, g, 1);
@@ -71,15 +69,13 @@ export function drawPlay(c, g) {
   // Bottom: stake selector + priced tools + scale footer
   STAKES.forEach((s, i) => {
     const x = 16 + i * 128, active = g.stakeIdx === i;
-    pill(c, x, 566, 118, 40, active ? RED : "#fffdf4",
+    pill(c, x, 574, 118, 44, active ? RED : "#fffdf4",
       `${s.mult}× +${s.pay}${s.refund ? "+R" : ""}`, 20, active ? "#fffdf4" : INK);
   });
   TOOLS.forEach((t, i) => {
     const x = 416 + i * 148;
-    pill(c, x, 566, 140, 40, "#fffdf4", `${t.name} −${t.price}`, 16, INK);
-    text(c, `${t.key} · ×${g.charges[t.id]}`, x + 71, 622, 14, INK, "center");
+    pill(c, x, 574, 140, 44, "#fffdf4", `${t.name} −${t.price}`, 16, INK);
   });
-  text(c, `coins ${g.coins} · streak ${g.streak}`, 16, 622, 16, INK);
   text(c, `28 HOUSES · ${TOTAL_SWAPS} SWAPS · ${TOTAL_LOOKALIKES} LOOKALIKES · ${SWAP_CLASSES.length} CLASSES · NAME THE SWAPPER FINALE`,
     512, 544, 18, GREEN, "center");
 }
